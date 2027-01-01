@@ -147,11 +147,7 @@ def read_arguments(spec: FunctionSpec, arguments: Any) -> tuple[dict[str, Any], 
     if not isinstance(arguments, dict):
         return {}, [ConversionError("the body must be a JSON object with one field per parameter")]
     names = {param.name for param in spec.params}
-    errors = [
-        ConversionError(unknown_parameter(spec, name), (name,))
-        for name in arguments
-        if name not in names
-    ]
+    errors = [ConversionError(unknown_parameter(spec, name), (name,)) for name in arguments if name not in names]
     values = {}
     for param in spec.params:
         if param.name not in arguments:
