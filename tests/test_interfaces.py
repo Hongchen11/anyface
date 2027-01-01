@@ -2462,3 +2462,13 @@ def test_web_form_marks_user_text_with_automatic_direction():
 )
 def test_title_case_splits_camel_case_names_into_words(name, label):
     assert title_case(name) == label
+
+
+def test_cli_accepts_underscore_function_name(capsys):
+    app = make_app()
+    assert app.run(["add_images", "2", "3"], prog="math") == 0
+    assert capsys.readouterr().out == "5\n"
+
+
+
+
